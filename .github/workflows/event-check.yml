@@ -1,0 +1,27 @@
+name: Daily event check
+on:
+  schedule:
+    - cron: '20 10 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: event-check
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node check-events.mjs
+      - name: Save new events
+        run: |
+          git add events.json
+          git diff --cached --quiet && exit 0
+          git config user.name "Event check"
+          git config user.email "info@midsouthejcenter.org"
+          git commit -m "Update partner events"
+          git pull --rebase
+          git push
