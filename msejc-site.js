@@ -237,7 +237,8 @@ function start(R) {
   "n": "Groundwater Board Meeting",
   "p": "1 Waterfowl Way, Memphis, TN 38120",
   "b": "Open to the public. Listed by Protect Our Aquifer",
-  "u": "https://www.protectouraquifer.org/events/groundwater-board-meeting"
+  "u": "https://www.protectouraquifer.org/events/groundwater-board-meeting",
+  "src": "poa"
  },
  {
   "d": "2027-02-27",
@@ -247,7 +248,8 @@ function start(R) {
   "n": "The Water Ball: Celebrating 10 Years of Protect Our Aquifer",
   "p": "Brooks Museum at Overton Park, Memphis, TN",
   "b": "Hosted by Protect Our Aquifer",
-  "u": "https://www.protectouraquifer.org/events/the-water-ball"
+  "u": "https://www.protectouraquifer.org/events/the-water-ball",
+  "src": "poa"
  },
  {
   "d": "2027-03-24",
@@ -257,7 +259,8 @@ function start(R) {
   "n": "Meet the Author: Atima Omara in Conversation with LaTricea Adams",
   "p": "novel., 387 Perkins Extended, Memphis, TN 38117",
   "b": "Hosted by Young, Gifted & Green",
-  "u": "https://www.younggiftedgreen.org/event/atima-omara-latricea-adams-memphis/"
+  "u": "https://www.younggiftedgreen.org/event/atima-omara-latricea-adams-memphis/",
+  "src": "ygg"
  },
  {
   "d": "2026-12-18",
@@ -290,7 +293,6 @@ function start(R) {
     var M = ['January','February','March','April','May','June','July','August','September','October','November','December'];
     var now = new Date(), pad = function (n) { return (n < 10 ? '0' : '') + n; }, key = function (y, m, x) { return y + '-' + pad(m + 1) + '-' + pad(x); };
     var today = key(now.getFullYear(), now.getMonth(), now.getDate());
-    var up = EVENTS.filter(function (e) { return e.d >= today; }).sort(function (a, b) { return a.d < b.d ? -1 : 1; }), past = EVENTS.filter(function (e) { return e.d < today; }).sort(function (a, b) { return a.d < b.d ? 1 : -1; });
     function el(t, c, x) { var n = d.createElement(t); if (c) n.className = c; if (x) n.textContent = x; return n; }
     function link(u, x) { var a = el('a', '', x); a.href = u; if (u.charAt(0) !== '#') { a.target = '_blank'; a.rel = 'noopener'; } return a; }
     function card(e) {
@@ -301,8 +303,13 @@ function start(R) {
       if (e.d >= today && e.s) l.appendChild(link('https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent(e.n) + '&dates=' + e.d.replace(/-/g, '') + 'T' + e.s + '/' + e.d.replace(/-/g, '') + 'T' + e.e + '&ctz=America/Chicago&location=' + encodeURIComponent(e.p), 'Add to Google Calendar'));
       r.appendChild(l); c.appendChild(b); c.appendChild(r); return c;
     }
+    function lists() {
+    var up = EVENTS.filter(function (e) { return e.d >= today; }).sort(function (a, b) { return a.d + (a.s || '') < b.d + (b.s || '') ? -1 : 1; }), past = EVENTS.filter(function (e) { return e.d < today; }).sort(function (a, b) { return a.d < b.d ? 1 : -1; });
+    $$('.cal__up, .cal__past').forEach(function (h) { h.textContent = ''; });
     $$('.cal__up').forEach(function (h) { up.slice(0, h.closest('.next') ? 2 : 50).forEach(function (e) { h.appendChild(card(e)); }); if (!up.length) h.appendChild(el('p', '', 'New events are posted here as soon as they are set.')); });
     var pb = $('.cal__past'); if (pb) past.forEach(function (e) { pb.appendChild(card(e)); });
+    }
+    lists();
     var g = $('.cal__g'), t = $('.cal__m'); if (!g) return;
     var y = now.getFullYear(), m = now.getMonth();
     function draw() {
@@ -319,6 +326,13 @@ function start(R) {
     $('[data-cal="prev"]').addEventListener('click', function () { m--; if (m < 0) { m = 11; y--; } draw(); });
     $('[data-cal="next"]').addEventListener('click', function () { m++; if (m > 11) { m = 0; y++; } draw(); });
     draw();
+    /* Partner events come from a daily check. If the list cannot be reached, the events above stay. */
+    if (window.fetch) fetch('https://raw.githubusercontent.com/younggiftedgreen/dcfc-cbo-hub/main/events.json', { cache: 'no-cache' }).then(function (x) { if (!x.ok) throw 0; return x.json(); }).then(function (f) {
+      var got = (f.events || []).filter(function (e) { return e && /^20\d\d-\d\d-\d\d$/.test(e.d) && e.n && /^https:/.test(e.u) && e.d >= today; });
+      EVENTS = EVENTS.filter(function (e) { return !(e.src && f.sources && f.sources[e.src] && f.sources[e.src].ok); });
+      got.forEach(function (e) { if (!EVENTS.some(function (o) { return o.d === e.d && (o.u === e.u || o.n === e.n); })) EVENTS.push(e); });
+      lists(); draw();
+    }).catch(function () {});
   })();
   /* ---------- email list ---------- */
   (function () {
