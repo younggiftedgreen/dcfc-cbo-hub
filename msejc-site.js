@@ -56,6 +56,7 @@ function start(R) {
     function firstPart(v) { var a = $('.subnav a', v); return a ? d.getElementById(a.getAttribute('href').slice(1)) : null; }
     function show(id) {
       if (id === current) return false;
+      $$('video').forEach(function (x) { try { x.pause(); } catch (e) {} });
       views.forEach(function (v) { v.hidden = v.getAttribute('data-view') !== id; });
       current = id; lit = null; $('.site').setAttribute('data-page', id); if (id === 'coalition') openHub();
       var name = '';
@@ -75,6 +76,18 @@ function start(R) {
       var row = $('.subnav__row', s);
       if (row && row.scrollWidth > row.clientWidth + 2) { var left = Math.max(0, cur.offsetLeft - (row.clientWidth - cur.offsetWidth) / 2); try { row.scrollTo({ left: left, behavior: reduce ? 'auto' : 'smooth' }); } catch (e) { row.scrollLeft = left; } }
     }
+    /* Pictures above can still be loading when a link lands. Check the spot a few times and correct it, unless the visitor scrolls. */
+    var hold = 0;
+    ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach(function (n) { window.addEventListener(n, function () { hold++; }, { passive: true }); });
+    function settle(el, air) {
+      var me = ++hold, n = 0, last = null;
+      (function again() { window.setTimeout(function () {
+        if (me !== hold || !el.getClientRects().length) return;
+        var y = window.pageYOffset, off = el.getBoundingClientRect().top - chrome() - air;
+        if (y === last && Math.abs(off) > 3) jump(y + off, false);
+        last = window.pageYOffset; mark(); if (++n < 8) again();
+      }, 300); })();
+    }
     function later() { if (waiting) return; waiting = true; if (window.requestAnimationFrame) window.requestAnimationFrame(mark); else window.setTimeout(mark, 16); }
     /* Open the page that holds this spot, then go to the spot. quiet = the visitor did not click (first load, Back button). */
     function go(hash, quiet) {
@@ -90,6 +103,7 @@ function start(R) {
       if (isTop) jump(0, glide); else jump(el.getBoundingClientRect().top + window.pageYOffset - chrome() - air, glide);
       if (!quiet) focusOn(isTop ? $('h1', v) : el);
       mark();
+      if (!isTop) settle(el, air);
     }
     d.addEventListener('click', function (e) {
       if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
