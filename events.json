@@ -1,0 +1,60 @@
+{
+ "checked": "2026-12-24T22:22:04.782Z",
+ "sources": {
+  "ygg": {
+   "ok": true
+  },
+  "mcap": {
+   "ok": true
+  },
+  "poa": {
+   "ok": true
+  },
+  "clean": {
+   "ok": true
+  },
+  "sowing": {
+   "ok": true
+  },
+  "sierra": {
+   "ok": false,
+   "why": "page answered 404",
+   "since": "2026-12-24"
+  }
+ },
+ "events": [
+  {
+   "d": "2027-01-21",
+   "t": "10:00 AM to 12:00 PM",
+   "n": "Groundwater Board Meeting",
+   "p": "1 Waterfowl Way, Memphis, TN 38120",
+   "b": "Listed by Protect Our Aquifer",
+   "u": "https://www.protectouraquifer.org/events/groundwater-board-meeting",
+   "src": "poa",
+   "s": "100000",
+   "e": "120000"
+  },
+  {
+   "d": "2027-02-27",
+   "t": "7:00 PM to 11:00 PM",
+   "n": "The Water Ball - Celebrating 10 Years of POA",
+   "p": "Brooks Museum at Overton Park",
+   "b": "Listed by Protect Our Aquifer",
+   "u": "https://www.protectouraquifer.org/events/the-water-ball",
+   "src": "poa",
+   "s": "190000",
+   "e": "230000"
+  },
+  {
+   "d": "2027-03-24",
+   "t": "6:00 PM to 8:00 PM",
+   "n": "Meet the Author: Atima Omara in Conversation with LaTricea Adams",
+   "p": "novel., 387 Perkins Extended, Memphis, TN, 38117",
+   "b": "Hosted by Young, Gifted & Green",
+   "u": "https://www.younggiftedgreen.org/event/atima-omara-latricea-adams-memphis/",
+   "src": "ygg",
+   "s": "180000",
+   "e": "200000"
+  }
+ ]
+}
