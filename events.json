@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-24T22:22:04.782Z",
+ "checked": "2026-12-28T20:54:44.351Z",
  "sources": {
   "ygg": {
    "ok": true
@@ -11,7 +11,9 @@
    "ok": true
   },
   "clean": {
-   "ok": true
+   "ok": false,
+   "why": "The operation was aborted due to timeout",
+   "since": "2026-12-28"
   },
   "sowing": {
    "ok": true
