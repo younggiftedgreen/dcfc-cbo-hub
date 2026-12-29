@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-28T20:54:44.351Z",
+ "checked": "2026-12-29T18:09:06.072Z",
  "sources": {
   "ygg": {
    "ok": true
@@ -11,9 +11,7 @@
    "ok": true
   },
   "clean": {
-   "ok": false,
-   "why": "The operation was aborted due to timeout",
-   "since": "2026-12-28"
+   "ok": true
   },
   "sowing": {
    "ok": true
@@ -25,6 +23,17 @@
   }
  },
  "events": [
+  {
+   "d": "2027-01-16",
+   "t": "11:00 AM to 2:00 PM",
+   "n": "5th Annual MLK Day of Service: Lead Free South Memphis Canvass Day",
+   "p": "Memphis Rox Climbing + Community, 879 E McLemore Ave, Memphis, TN, 38106",
+   "b": "Hosted by Young, Gifted & Green",
+   "u": "https://www.younggiftedgreen.org/event/5th-annual-mlk-lead-free-south-memphis-canvass-day/",
+   "src": "ygg",
+   "s": "110000",
+   "e": "140000"
+  },
   {
    "d": "2027-01-21",
    "t": "10:00 AM to 12:00 PM",
