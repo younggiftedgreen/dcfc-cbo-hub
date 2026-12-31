@@ -1,8 +1,10 @@
 {
- "checked": "2026-12-29T18:09:06.072Z",
+ "checked": "2026-12-31T17:58:39.954Z",
  "sources": {
   "ygg": {
-   "ok": true
+   "ok": false,
+   "why": "page layout has changed",
+   "since": "2026-12-31"
   },
   "mcap": {
    "ok": true
